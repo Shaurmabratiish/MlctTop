@@ -1,0 +1,164 @@
+[
+	{
+		"type": "module",
+		"compiler": "1.0",
+		"compiler_version": 1,
+		"language_format_version": 1
+	},
+	[
+		{
+			"handler": "PLAYER_EVENT",
+			"variant": "MESSAGE",
+			"level": 0
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "TEXT_CONTAINS",
+			"level": 0,
+			"args": {
+				"text": [
+					{
+						"type": "value",
+						"valueType": "GAME_VALUE",
+						"value": "MESSAGE"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r#gold"
+					},
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r@gold"
+					}
+				],
+				"switch1": 1,
+				"switch2": 1
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SPLIT_TEXT",
+			"level": 1,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "%player% mess"
+					}
+				],
+				"text1": [
+					{
+						"type": "value",
+						"valueType": "GAME_VALUE",
+						"value": "MESSAGE"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "GET_ELEMENT",
+			"level": 1,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "%player% mess"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "2"
+					}
+				],
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% gold"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "PARSE_NUMBER",
+			"level": 1,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% gold"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% gold"
+					}
+				]
+			}
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "COMPARE_NUMBER",
+			"level": 1,
+			"args": {
+				"number1": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% gold"
+					}
+				],
+				"number2": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"switch": 1
+			}
+		},
+		{
+			"handler": "PLAYER_ACTION",
+			"variant": "GOLD_TRANSACTION",
+			"level": 2,
+			"args": {
+				"text1": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r@gold"
+					}
+				],
+				"text2": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r6Пожертвование"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% gold"
+					}
+				],
+				"switch": 1
+			}
+		}
+	]
+]
