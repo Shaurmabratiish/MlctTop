@@ -1,0 +1,23 @@
+/*
+
+    Код на Пожертвования: v 0.1
+    Автор: Shaurmabratiish
+    Связь Discord: .shaurmabratiish
+
+    Необходимо иметь 1000 уник. посетителей!
+
+*/
+
+
+PlayerEvent(message) {
+    ifVar.textContains(g`message`, ["#gold", "@gold"], 1 ,1) {
+        var.splitText(a`%player% mess`, g`message`);
+        array.get(a`%player% mess`, 2, `%player% gold`);
+        var.parseNumber(`%player% gold`, `%player% gold`);
+        ## Вместо первой 1 - ваше минимальное значение доната.
+        ifVar.compareNumber(`%player% gold`, 1, 1) {
+            player.goldTransaction("@gold", "6Пожертвование", `%player% gold`, 1);
+        }
+    }
+   
+}
