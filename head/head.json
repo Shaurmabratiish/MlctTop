@@ -1,0 +1,226 @@
+[
+	{
+		"type": "module",
+		"compiler": "1.0",
+		"compiler_version": 1,
+		"language_format_version": 1
+	},
+	[
+		{
+			"handler": "PLAYER_EVENT",
+			"variant": "JOIN",
+			"level": 0
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "START_LOOP",
+			"level": 0,
+			"args": {
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rhead"
+					}
+				]
+			}
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "VARIABLE_EXISTS",
+			"level": 0,
+			"condition_reverse": true,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "head"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SET_VARIABLE",
+			"level": 1,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "head"
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rexists"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SET_LOCATION",
+			"level": 1,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "head-location"
+					}
+				],
+				"location": [
+					{
+						"type": "value",
+						"valueType": "LOCATION",
+						"value": "222.48 4.00 802.07 -152.55 0.68"
+					}
+				]
+			}
+		},
+		{
+			"handler": "PLAYER_ACTION",
+			"variant": "DELETE_ENTITY",
+			"level": 1
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "SPAWN_ENTITY",
+			"level": 1,
+			"args": {
+				"item1": [
+					{
+						"type": "value",
+						"valueType": "ITEM",
+						"value": "zombie_spawn_egg 1 0"
+					}
+				],
+				"locations": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "head-location"
+					}
+				],
+				"switch1": 1,
+				"switch2": 0,
+				"switch3": 1,
+				"switch4": 1,
+				"switch5": 1,
+				"text": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rhead"
+					}
+				],
+				"switch7": 1,
+				"potions": [
+					{
+						"type": "value",
+						"valueType": "POTION",
+						"value": "14 1920 1"
+					}
+				],
+				"switch10": 1
+			}
+		},
+		{
+			"handler": "PLAYER_ACTION",
+			"variant": "SET_ITEM_IN_HAND",
+			"level": 1
+		}
+	],
+	[
+		{
+			"handler": "LOOP",
+			"variant": "head",
+			"level": 0,
+			"delay": "5"
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SET_LOCATION",
+			"level": 0,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "head-location"
+					}
+				],
+				"location": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "head-location"
+					}
+				],
+				"number1": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "5.625"
+					}
+				]
+			}
+		},
+		{
+			"handler": "PLAYER_ACTION",
+			"variant": "TELEPORT",
+			"level": 0,
+			"args": {
+				"location": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "head-location"
+					}
+				],
+				"switch": 2
+			}
+		}
+	],
+	[
+		{
+			"handler": "PLAYER_EVENT",
+			"variant": "RIGHT_CLICK_ENTITY",
+			"level": 0
+		},
+		{
+			"handler": "IF_ENTITY",
+			"variant": "ENTITY_NAME_EQUALS",
+			"level": 0,
+			"args": {
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rhead"
+					}
+				],
+				"switch1": 1,
+				"switch2": 1
+			}
+		},
+		{
+			"handler": "PLAYER_ACTION",
+			"variant": "SHOW_LINK",
+			"level": 1,
+			"args": {
+				"text": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rhttps://discord.gg/GytjzFytvP"
+					}
+				]
+			}
+		}
+	]
+]
