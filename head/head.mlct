@@ -1,0 +1,34 @@
+/*
+
+    Код на Головы: v 0.1
+    Автор: Shaurmabratiish
+    Связь Discord: .shaurmabratiish
+
+*/
+
+const URL = "https://discord.gg/GytjzFytvP"; // Ваш URL
+const LOCATION = l`222.48 4.00 802.07 -152.55 0.68`; // Местоположение моба.
+ 
+PlayerEvent(join) {
+    game.startLoop("head");
+    ifVar.exists<not>(`head`) {
+        var `head` = "exists";
+        var.setLocation(`head-location`, c`LOCATION`);
+        select.entity.ifEntity.nameEquals("head", 1, 1);
+        player.deleteEntity();
+        select.default();
+        game.spawnEntity(i`zombie_spawn_egg`, `head-location`, 1,0,1,1,1, text="head", switch7=1, potions=potion`invisible 1920 1`, switch10=1 );
+        select.lastMob();
+        player.setItemHand();
+    }
+}
+Loop(head, 5) {
+    select.entity.ifEntity.nameEquals("head", 1, 1);
+    var.setLocation(`head-location`, `head-location`, 5.625);
+    player.teleport(`head-location`, 2);
+}
+PlayerEvent(rightClickEntity) {
+    ifEntity.nameEquals("head", 1, 1) {
+        player.showLink(c`URL`);
+    }
+}
