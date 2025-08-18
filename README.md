@@ -8,7 +8,7 @@
 1. [Топы](https://github.com/Shaurmabratiish/MlctCollection/tree/main/топы)
 2. [Пожертвования](https://github.com/Shaurmabratiish/MlctCollection/tree/main/gold)
 
-# Установка 🤙
+# Инструкция 🤙
 
 1. Необходимо скачать и установить [MLCT](https://github.com/mee8yt/mlct/tree/main)
 2. Закинуть в папку майнкрафта .json файл кода. (сурсы хранятся в .mlct файле)
