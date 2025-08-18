@@ -7,6 +7,7 @@
 
 1. [Топы](https://github.com/Shaurmabratiish/MlctCollection/tree/main/топы)
 2. [Пожертвования](https://github.com/Shaurmabratiish/MlctCollection/tree/main/gold)
+3. [Головы](https://github.com/Shaurmabratiish/MlctCollection/tree/main/head)
 
 # Инструкция 🤙
 
