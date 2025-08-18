@@ -1,0 +1,1204 @@
+[
+	{
+		"type": "module",
+		"compiler": "1.0",
+		"compiler_version": 1,
+		"language_format_version": 1
+	},
+	[
+		{
+			"handler": "PLAYER_EVENT",
+			"variant": "JOIN",
+			"level": 0
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "START_LOOP",
+			"level": 0,
+			"args": {
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rtop_load"
+					}
+				]
+			}
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "CALL_FUNCTION",
+			"level": 0,
+			"args": {
+				"text": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rвход-топы"
+					}
+				]
+			}
+		}
+	],
+	[
+		{
+			"handler": "FUNCTION",
+			"variant": "вход-топы",
+			"level": 0
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "INCREMENT",
+			"level": 0,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "all_id",
+						"saved": true
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "0"
+					}
+				]
+			}
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "VAlUE_EQUALS",
+			"level": 0,
+			"args": {
+				"value": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "all_id",
+						"saved": true
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "0"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "CREATE_ARRAY",
+			"level": 1,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "all_nicks ⎘"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "CREATE_ARRAY",
+			"level": 1,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "top-not-sorted ⎘"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "INCREMENT",
+			"level": 0,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% id",
+						"saved": true
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "0"
+					}
+				]
+			}
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "VAlUE_EQUALS",
+			"level": 0,
+			"args": {
+				"value": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% id",
+						"saved": true
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "0"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "INCREMENT",
+			"level": 1,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "all_id",
+						"saved": true
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SET_VARIABLE",
+			"level": 1,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% id",
+						"saved": true
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "all_id",
+						"saved": true
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "DIVISION",
+			"level": 1,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% id2",
+						"saved": true
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% id",
+						"saved": true
+					}
+				],
+				"numbers": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "100000"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "COMBINE_TEXT",
+			"level": 1,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% nick"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r%player%"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "APPEND_ELEMENT",
+			"level": 1,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "all_nicks ⎘"
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% nick"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "APPEND_ELEMENT",
+			"level": 1,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "top-not-sorted ⎘"
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%player% id2"
+					}
+				]
+			}
+		}
+	],
+	[
+		{
+			"handler": "LOOP",
+			"variant": "top_load",
+			"level": 0,
+			"delay": "100"
+		},
+		{
+			"handler": "SELECT_OBJECT",
+			"variant": "ALL_PLAYERS",
+			"level": 0
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SUM",
+			"level": 0,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%selected% mas-str_update"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%selected% wins",
+						"saved": true
+					}
+				],
+				"numbers": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%selected% id2",
+						"saved": true
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "REPLACE_ELEMENT",
+			"level": 0,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "top-not-sorted ⎘"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%selected% id",
+						"saved": true
+					}
+				],
+				"value": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%selected% mas-str_update"
+					}
+				]
+			}
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "WAIT",
+			"level": 0,
+			"args": {
+				"number": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"switch": 1
+			}
+		},
+		{
+			"handler": "SELECT_OBJECT",
+			"variant": "RANDOM_PLAYER",
+			"level": 0
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "SORT_ARRAY",
+			"level": 0,
+			"args": {
+				"array1": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "top-not-sorted ⎘"
+					}
+				],
+				"array2": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "top-sorted"
+					}
+				],
+				"switch": 1
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SET_VARIABLE",
+			"level": 0,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "mas_index"
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "0"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SET_VARIABLE",
+			"level": 0,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "mas_queue"
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				]
+			}
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "CALL_FUNCTION",
+			"level": 0,
+			"args": {
+				"text": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rtop"
+					}
+				]
+			}
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "WAIT",
+			"level": 0,
+			"args": {
+				"number": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"switch": 1
+			}
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "CREATE_HOLOGRAM",
+			"level": 0,
+			"args": {
+				"location": [
+					{
+						"type": "value",
+						"valueType": "LOCATION",
+						"value": "159.45 18.00 800.51 180.30 -1.34"
+					}
+				],
+				"text": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rtop"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r§a§l§c§lТОП ПО ПОБЕДАМ"
+					},
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top"
+					}
+				]
+			}
+		}
+	],
+	[
+		{
+			"handler": "FUNCTION",
+			"variant": "top",
+			"level": 0
+		},
+		{
+			"handler": "SELECT_OBJECT",
+			"variant": "RANDOM_PLAYER",
+			"level": 0
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "VAlUE_EQUALS",
+			"level": 0,
+			"args": {
+				"value": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "mas_index"
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "0"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "GET_LENGTH",
+			"level": 1,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "top-sorted"
+					}
+				],
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "len-mas-sorted"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "CREATE_ARRAY",
+			"level": 1,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "max-str"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SET_VARIABLE",
+			"level": 1,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "INCREMENT",
+			"level": 0,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "mas_index"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				]
+			}
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "COMPARE_NUMBER",
+			"level": 0,
+			"args": {
+				"number1": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "mas_index"
+					}
+				],
+				"number2": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "10"
+					}
+				],
+				"switch": 3
+			}
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "COMPARE_NUMBER",
+			"level": 1,
+			"args": {
+				"number1": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "mas_index"
+					}
+				],
+				"number2": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "len-mas-sorted"
+					}
+				],
+				"switch": 3
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "GET_ELEMENT",
+			"level": 2,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "top-sorted"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "mas_index"
+					}
+				],
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "elem"
+					}
+				]
+			}
+		},
+		{
+			"handler": "IF_VARIABLE",
+			"variant": "TEXT_EQUALS",
+			"level": 2,
+			"condition_reverse": true,
+			"args": {
+				"text": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "elem"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r0"
+					}
+				],
+				"switch1": 1,
+				"switch2": 1
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "PARSE_NUMBER",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "elem"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "elem"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "ROUND_NUMBER",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "money"
+					}
+				],
+				"number1": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "elem"
+					}
+				],
+				"number2": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "0"
+					}
+				],
+				"switch": 1
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "DIFFERENCE",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-id"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "elem"
+					}
+				],
+				"numbers": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "money"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "ROUND_NUMBER",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-id"
+					}
+				],
+				"number1": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-id"
+					}
+				],
+				"number2": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "5"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "MULTIPLY",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-id"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-id"
+					}
+				],
+				"numbers": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "100000"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "ROUND_NUMBER",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-id"
+					}
+				],
+				"number1": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-id"
+					}
+				],
+				"number2": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "0"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ARRAY_ACTION",
+			"variant": "GET_ELEMENT",
+			"level": 3,
+			"args": {
+				"array": [
+					{
+						"type": "value",
+						"valueType": "ARRAY",
+						"value": "all_nicks ⎘"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-id"
+					}
+				],
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-nick"
+					}
+				]
+			}
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "SPAWN_ENTITY",
+			"level": 3,
+			"args": {
+				"item1": [
+					{
+						"type": "value",
+						"valueType": "ITEM",
+						"value": "zombie_spawn_egg 1 0"
+					}
+				],
+				"locations": [
+					{
+						"type": "value",
+						"valueType": "LOCATION",
+						"value": "154.31 39.00 754.28 -91.63 6.74"
+					}
+				],
+				"switch1": 1,
+				"switch2": 0,
+				"switch3": 1,
+				"switch4": 1,
+				"switch5": 1,
+				"text": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-nick"
+					}
+				],
+				"number1": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"number2": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"number3": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"number4": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"number5": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"number6": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				],
+				"switch6": 0,
+				"switch7": 1
+			}
+		},
+		{
+			"handler": "SELECT_OBJECT",
+			"variant": "LAST_SPAWNED_MOB",
+			"level": 3
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "SET_VARIABLE",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-nick.__player__.rank"
+					}
+				],
+				"values": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "%selected%_rank",
+						"saved": true
+					}
+				]
+			}
+		},
+		{
+			"handler": "PLAYER_ACTION",
+			"variant": "DELETE_ENTITY",
+			"level": 3
+		},
+		{
+			"handler": "SELECT_OBJECT",
+			"variant": "RANDOM_PLAYER",
+			"level": 3
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "COMBINE_TEXT",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-str"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r "
+					},
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "mas_index"
+					},
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r§c. "
+					},
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-nick.__player__.rank"
+					},
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r "
+					},
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-nick"
+					},
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r§8 - "
+					},
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "money"
+					},
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r§c побед"
+					}
+				]
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "COMBINE_TEXT",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top"
+					},
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top-str"
+					}
+				],
+				"switch": 2
+			}
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "INCREMENT",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top.игроков-в-топе"
+					}
+				],
+				"number": [
+					{
+						"type": "value",
+						"valueType": "NUMBER",
+						"value": "1"
+					}
+				]
+			}
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "WAIT",
+			"level": 3
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "CALL_FUNCTION",
+			"level": 3,
+			"args": {
+				"text": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rtop"
+					}
+				]
+			}
+		},
+		{
+			"handler": "ELSE",
+			"variant": null,
+			"level": 2
+		},
+		{
+			"handler": "VARIABLE_ACTION",
+			"variant": "COMBINE_TEXT",
+			"level": 3,
+			"args": {
+				"variable": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top"
+					}
+				],
+				"texts": [
+					{
+						"type": "value",
+						"valueType": "VARIABLE",
+						"value": "top"
+					},
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§r§a(-)"
+					}
+				],
+				"switch": 2
+			}
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "WAIT",
+			"level": 3
+		},
+		{
+			"handler": "GAME_ACTION",
+			"variant": "CALL_FUNCTION",
+			"level": 3,
+			"args": {
+				"text": [
+					{
+						"type": "value",
+						"valueType": "STRING",
+						"value": "§rtop"
+					}
+				]
+			}
+		}
+	]
+]
